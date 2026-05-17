@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN / REGISTER PAGE -->
+<div id="auth-page">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <span class="brand-icon">₹</span>
+            <span class="brand-name">ExpenseTrack</span>
+        </div>
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-subtitle">Sign in to your account</p>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+        </div>
+
+        <p id="auth-error" class="error-msg"></p>
+
+        <button id="auth-btn" class="btn-primary">Sign In</button>
+
+        <p class="toggle-text">
+            <span id="toggle-msg">Don't have an account?</span>
+            <span id="toggle-link">Register here</span>
+        </p>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-page" style="display:none;">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">₹</span>
+            <span>ExpenseTrack</span>
+        </div>
+        <div class="nav-right">
+            <span id="nav-username"></span>
+            <button id="logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Add Expense Card -->
+        <div class="card add-card">
+            <h3>Add Expense</h3>
+            <div class="add-form">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category-select">
+                        <option value="Food & Beverage">🍔 Food &amp; Beverage</option>
+                        <option value="Rent">🏠 Rent</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Relaxing">🎮 Relaxing</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Health">💊 Health</option>
+                        <option value="__custom__">➕ Add custom category…</option>
+                    </select>
+                    <div id="custom-row" style="display:none; gap:8px; margin-top:8px; align-items:center;">
+                        <input type="text" id="custom-input" placeholder="e.g. 📚 Education" maxlength="40">
+                        <button id="save-custom-btn" class="btn-save">Save</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="amount-input" placeholder="0.00" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="date-input">
+                </div>
+                <button id="add-btn" class="btn-primary">Add Expense</button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-row">
+            <div class="summary-card">
+                <p class="summary-label">Total This Month</p>
+                <p class="summary-value" id="total-month">₹0</p>
+            </div>
+            <div class="summary-card">
+                <p class="summary-label">This Week</p>
+                <p class="summary-value" id="total-week">₹0</p>
+            </div>
+            <div class="summary-card">
+                <p class="summary-label">Total Entries</p>
+                <p class="summary-value" id="total-entries">0</p>
+            </div>
+        </div>
+
+        <!-- Filter + Table -->
+        <div class="card">
+            <div class="table-header">
+                <h3>Expenses</h3>
+                <select id="time-frame-select">
+                    <option value="monthly">This Month</option>
+                    <option value="weekly">This Week</option>
+                    <option value="all">All Time</option>
+                </select>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="expense-table-body"></tbody>
+                <tfoot>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td><strong id="total-amount">₹0</strong></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- Chart -->
+        <div class="card">
+            <h3>Spending by Category</h3>
+            <div class="chart-wrap">
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
