@@ -1,20 +1,33 @@
+package com.example.expensetracker.controller;
+
+import com.example.expensetracker.entity.Expense;
+import com.example.expensetracker.repository.ExpenseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/expenses")
+@CrossOrigin(origins = "*")
 public class ExpenseController {
 
     @Autowired
-    private ExpenseService expenseService;
+    private ExpenseRepository expenseRepository;
 
     @PostMapping
-    public Expense createExpense(@RequestBody Expense expense) {
-        return expenseService.createExpense(expense);
+    public Expense addExpense(@RequestBody Expense expense,
+                              @RequestParam String userId) {
+        expense.setUserId(userId);
+        return expenseRepository.save(expense);
     }
 
-    @GetMapping("/{id}")
-    public Expense getExpense(@PathVariable Long id) {
-        return expenseService.getExpenseById(id);
+    @GetMapping
+    public List<Expense> getExpenses(@RequestParam String userId) {
+        return expenseRepository.findByUserId(userId);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteExpense(@PathVariable Long id) {
+        expenseRepository.deleteById(id);
     }
 }

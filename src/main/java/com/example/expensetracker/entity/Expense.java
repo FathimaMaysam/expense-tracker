@@ -5,12 +5,23 @@ import java.util.List;
 
 @Entity
 public class Expense {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String name;
     private Double totalAmount;
+    @Column(name = "user_id")
+    private String userId;
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
 
     @OneToMany(mappedBy = "expense", cascade = CascadeType.ALL)
     private List<Transaction> transactions;
